@@ -1,6 +1,6 @@
 {
-    "version":  71,
-    "updatedAt":  "2026-11-13T22:02:39Z",
+    "version":  72,
+    "updatedAt":  "2026-11-22T00:00:00Z",
     "providers":  [
                       {
                           "id":  "megaplay",
@@ -184,9 +184,9 @@
                       {
                           "id":  "jasmr",
                           "label":  "JapaneseASMR",
-                          "version":  "1.0.0",
-                          "entry":  "providers/asmr/japaneseasmr-1.0.0.mjs",
-                          "sha256":  "294d2ee3bbd942d2463599066da9e1f35f02fd8ea7e53421ec81d9c33fafaacd",
+                          "version":  "1.0.1",
+                          "entry":  "providers/asmr/japaneseasmr-1.0.1.mjs",
+                          "sha256":  "e12f03026366eb4017d01525d28d4bb59f3ac77d758c5a1778d6e2b0056cc15f",
                           "mature":  false,
                           "proxy":  {
                                         "suffixes":  [
@@ -197,6 +197,28 @@
                                         "referer":  "https://japaneseasmr.com/",
                                         "scrape":  true,
                                         "cfCookie":  true
+                                    },
+                          "kind":  "asmr",
+                          "tier":  "direct",
+                          "enabledByDefault":  true
+                      },
+                      {
+                          "id":  "jasmrnet",
+                          "label":  "JASMR",
+                          "version":  "1.0.0",
+                          "entry":  "providers/asmr/jasmrnet-1.0.0.mjs",
+                          "sha256":  "c6d86e257450500a4b5443ad1acca7da31dd74a7d82acab805d02e19fc4d9f83",
+                          "mature":  false,
+                          "proxy":  {
+                                        "hosts":  [
+                                                      "www.jasmr.net",
+                                                      "jasmr.net"
+                                                  ],
+                                        "suffixes":  [
+                                                         ".jasmr.net"
+                                                     ],
+                                        "referer":  "https://www.jasmr.net/",
+                                        "origin":  "https://www.jasmr.net"
                                     },
                           "kind":  "asmr",
                           "tier":  "direct",

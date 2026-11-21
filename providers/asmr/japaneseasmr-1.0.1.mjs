@@ -487,6 +487,60 @@ export default function createProvider(ctx) {
     }
   }
 
+  async function getFilters() {
+    return {
+      sortGroups: [
+        {
+          label: 'Date',
+          options: [
+            { value: 'latest', label: 'Latest' },
+            { value: 'oldest', label: 'Oldest' },
+          ],
+        },
+        {
+          label: 'Title',
+          options: [
+            { value: 'title_asc', label: 'A -> Z' },
+            { value: 'title_desc', label: 'Z -> A' },
+          ],
+        },
+        {
+          label: 'Popular (Views)',
+          options: [
+            { value: 'popular_recent', label: 'Recent' },
+            { value: 'popular_week', label: 'Week' },
+            { value: 'popular_month', label: 'Month' },
+            { value: 'popular_6_months', label: '6 Months' },
+            { value: 'popular_year', label: 'Year' },
+            { value: 'popular', label: 'All Time' },
+          ],
+        },
+        {
+          label: 'Most Commented',
+          options: [
+            { value: 'comments_week', label: 'Week' },
+            { value: 'comments_month', label: 'Month' },
+            { value: 'comments_year', label: 'Year' },
+            { value: 'comments', label: 'All Time' },
+          ],
+        },
+        { label: 'Other', options: [{ value: 'random', label: 'Random' }] },
+      ],
+      ratingOptions: [
+        { value: '', label: 'All' },
+        { value: 'sfw', label: 'SFW' },
+        { value: 'r-15', label: 'R-15' },
+        { value: 'r-18', label: 'NSFW / R18' },
+        { value: 'yuri', label: 'Yuri / Girls love' },
+        { value: 'otokonoko', label: 'Otoko no ko' },
+        { value: 'futanari', label: 'Futanari' },
+        { value: 'r-18g', label: 'R-18G' },
+      ],
+      safeRatingOptions: [{ value: 'sfw', label: 'SFW' }],
+      ratingLabel: 'Type',
+    }
+  }
+
   return {
     name: 'JAsmr',
     search,
@@ -496,5 +550,6 @@ export default function createProvider(ctx) {
     browse,
     getImages,
     getChapters,
+    getFilters,
   }
 }
