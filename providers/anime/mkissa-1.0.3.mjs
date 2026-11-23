@@ -349,11 +349,11 @@ class MkissaClient {
   constructor() {
     this.base = 'https://mkissa.to'
     this.api = 'https://api.mkissa.net'
-    // Public MKissa client build 189 protocol (not an account credential).
-    this.build = '189'
+    // Public MKissa client build 192 protocol (not an account credential).
+    this.build = '192'
     this.mask = [
-      95, 35, 23, 80, 247, 191, 178, 205, 122, 54, 10, 12, 1, 117, 21, 245, 32, 152, 210, 201, 110,
-      102, 169, 34, 109, 110, 122, 248, 11, 7, 10, 230,
+      67, 73, 142, 125, 102, 65, 181, 202, 172, 251, 96, 70, 50, 170, 192, 3, 138, 159, 207, 240,
+      69, 43, 203, 15, 129, 181, 152, 164, 37, 191, 8, 168,
     ]
   }
   getSettings() {
@@ -383,16 +383,17 @@ class MkissaClient {
   }
   async bootstrap() {
     const C = MkissaCrypto,
-      week = 604800000,
+      period = 315360000000,
       now = Date.now(),
-      current = Math.floor(now / week)
-    const epochs = now - current * week < 86400000 ? [current - 1, current] : [current, current - 1]
+      current = Math.floor(now / period)
+    const epochs =
+      now - current * period < 86400000 ? [current - 1, current] : [current, current - 1]
     let failure
     for (const epoch of epochs) {
       try {
-        const intermediate = C.hmac(this.mask, C.utf8('iGmNgPGdi:' + this.build))
+        const intermediate = C.hmac(this.mask, C.utf8('nJ8T1biU:' + this.build))
         const signature = C.hex(
-          C.hmac(intermediate, C.utf8(epoch + '|k7|mkissa|mkissa.to|' + this.build))
+          C.hmac(intermediate, C.utf8('k7:mkissa.to:mkissa:' + epoch + ':' + this.build))
         )
         const response = await this.request(
           this.api + '/client-crypto/v1/bootstrap?buildId=' + this.build + '&k=k7',

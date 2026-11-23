@@ -1,6 +1,6 @@
 {
-    "version":  72,
-    "updatedAt":  "2026-11-22T00:00:00Z",
+    "version":  73,
+    "updatedAt":  "2026-11-23T19:37:28Z",
     "providers":  [
                       {
                           "id":  "megaplay",
@@ -164,17 +164,17 @@
                                         "sub",
                                         "dub"
                                     ],
-                          "enabledByDefault":  true
+                          "enabledByDefault":  false
                       },
                       {
                           "id":  "123anime",
                           "label":  "123Anime",
-                          "version":  "1.0.0",
-                          "entry":  "providers/anime/123anime-1.0.0.mjs",
-                          "sha256":  "64683f90e365c78f2384089a3d1fcd0b0e87be1cb98e49ccedefdea9d01fe764",
+                          "version":  "1.0.1",
+                          "entry":  "providers/anime/123anime-1.0.1.mjs",
+                          "sha256":  "f46dbf5a0b41889512e07f2c791a74796aa4ae64cb3ae7e2a57ba5eb02af1e68",
                           "mature":  false,
-                          "sub":  "hard",
-                          "tier":  "embed",
+                          "sub":  "mixed",
+                          "tier":  "direct",
                           "modes":  [
                                         "sub",
                                         "dub"
@@ -435,9 +435,9 @@
                       {
                           "id":  "mkissa",
                           "label":  "MKissa",
-                          "version":  "1.0.2",
-                          "entry":  "providers/anime/mkissa-1.0.2.mjs",
-                          "sha256":  "010ddece7736b8ad979e387fc9285f9b96dd26e8a04e0e1dea0be69d5b0e1c7b",
+                          "version":  "1.0.3",
+                          "entry":  "providers/anime/mkissa-1.0.3.mjs",
+                          "sha256":  "cbbf37cfa259d4a18408996831e0c28470053e8cd6a90e2f2fab1ad2e0ba3559",
                           "mature":  false,
                           "kind":  "anime",
                           "sub":  "hard",
