@@ -1,5 +1,5 @@
 {
-    "version":  73,
+    "version":  74,
     "updatedAt":  "2026-11-23T19:37:28Z",
     "providers":  [
                       {
@@ -167,6 +167,33 @@
                           "enabledByDefault":  false
                       },
                       {
+                          "id":  "vidly",
+                          "label":  "Vidly",
+                          "version":  "1.0.0",
+                          "entry":  "providers/anime/vidly-1.0.0.mjs",
+                          "sha256":  "4510db4e5424a94becae99765a0f242427710e6692a23f0eafe912fa00450b87",
+                          "mature":  false,
+                          "proxy":  {
+                                        "hosts":  [
+                                                        "hikari.streamrip.fun"
+                                                    ],
+                                        "suffixes":  [
+                                                         ".streamrip.fun"
+                                                     ],
+                                        "referer":  "https://vidly.pro/",
+                                        "origin":  "https://vidly.pro",
+                                        "scrape":  true
+                                    },
+                          "sub":  "soft",
+                          "tier":  "direct",
+                          "modes":  [
+                                        "sub",
+                                        "dub"
+                                    ],
+                          "enabledByDefault":  true,
+                          "kind":  "anime"
+                      },
+                      {
                           "id":  "123anime",
                           "label":  "123Anime",
                           "version":  "1.0.1",
@@ -283,6 +310,28 @@
                           "kind":  "tv",
                           "tier":  "direct",
                           "enabledByDefault":  true
+                      },
+                      {
+                          "id":  "vidly-tv",
+                          "label":  "Vidly (Edge)",
+                          "version":  "1.0.0",
+                          "entry":  "providers/tv/vidly-1.0.0.mjs",
+                          "sha256":  "c80126134224e6e4898cce6137a76a0d3c6a4aed24ed538b9942501edf193c31",
+                          "mature":  false,
+                          "kind":  "tv",
+                          "tier":  "direct",
+                          "enabledByDefault":  true,
+                          "proxy":  {
+                                        "hosts":  [
+                                                        "img.rousav.tech",
+                                                        "gzip.rousav.tech"
+                                                    ],
+                                        "suffixes":  [
+                                                         ".rousav.tech"
+                                                     ],
+                                        "referer":  "https://vidly.pro/",
+                                        "origin":  "https://vidly.pro"
+                                    }
                       },
                       {
                           "id":  "vixsrc",
