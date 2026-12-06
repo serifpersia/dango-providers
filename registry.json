@@ -1,13 +1,13 @@
 {
-  "version": 75,
-  "updatedAt": "2026-12-05T12:25:15Z",
+  "version": 76,
+  "updatedAt": "2026-12-06T01:25:50Z",
   "providers": [
     {
       "id": "megaplay",
       "label": "MegaPlay",
-      "version": "1.0.4",
-      "entry": "providers/anime/megaplay-1.0.4.mjs",
-      "sha256": "f2cca2e63d3bff314770b6076a6d29c5b8e29eb5aa2470808fb259fcf5274397",
+      "version": "1.0.5",
+      "entry": "providers/anime/megaplay-1.0.5.mjs",
+      "sha256": "f6e20cb83961d21028a9f999cedc80f419b7c61f36208ae3435b231234c3c9c8",
       "mature": false,
       "sub": "soft",
       "tier": "direct",

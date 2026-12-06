@@ -22,6 +22,7 @@ export default function createProvider(ctx) {
   `
   const MEGAPLAY_CDN_TOKEN_KEY = 'MpCdnT0k3n!9f2K#xQ7vL5mR8wN1pY4s'
   const MEGAPLAY_CDN_TOKEN_TTL_SECONDS = 120
+  const MEGAPLAY_CDN_MIRROR = 'https://fetch.nexabloom.top'
 
   function stripHtml(input) {
     if (!input) return ''
@@ -498,15 +499,6 @@ export default function createProvider(ctx) {
         })
       }
     }
-    const cdnOrigin = (() => {
-      const first = links.find((l) => typeof l.link === 'string' && /^https?:\/\//i.test(l.link))
-      if (!first) return null
-      try {
-        return new URL(first.link).origin
-      } catch {
-        return null
-      }
-    })()
     const subtitles = (data.tracks || [])
       .filter((t) => {
         const kind = (t.kind || '').toLowerCase()
@@ -514,13 +506,11 @@ export default function createProvider(ctx) {
       })
       .map((t) => {
         let url = t.file
-        if (cdnOrigin) {
-          try {
-            const u = new URL(t.file)
-            if (u.origin !== cdnOrigin) url = cdnOrigin + u.pathname + u.search + u.hash
-          } catch {
-            // ignore
-          }
+        try {
+          const u = new URL(t.file)
+          url = MEGAPLAY_CDN_MIRROR + u.pathname + u.search + u.hash
+        } catch {
+          // ignore
         }
         return {
           language: t.label || 'Unknown',
