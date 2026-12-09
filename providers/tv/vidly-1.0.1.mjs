@@ -106,8 +106,35 @@ export default function createProvider(ctx) {
           type: stream.type === 'hls' ? 'hls' : 'mp4',
         }))
       if (!sources.length) return null
+      const subtitles = []
+      for (const src of sources) {
+        if (src.type !== 'hls' || subtitles.length > 0) continue
+        try {
+          const master = await ctx.fetchText(src.url, {
+            headers: { 'User-Agent': UA, Referer: REFERER, Origin: SITE, Accept: '*/*' },
+          })
+          if (!master) continue
+          for (const line of master.split('\n')) {
+            if (!line.startsWith('#EXT-X-MEDIA:TYPE=SUBTITLES')) continue
+            const language = line.match(/LANGUAGE="([^"]+)"/)?.[1] ?? 'unknown'
+            const label = line.match(/NAME="([^"]+)"/)?.[1] ?? 'Subtitles'
+            const uri = line.match(/URI="([^"]+)"/)?.[1]
+            if (!uri) continue
+            let url
+            try {
+              url = new URL(uri, src.url).href
+            } catch {
+              continue
+            }
+            if (!subtitles.some((s) => s.url === url)) subtitles.push({ language, label, url })
+          }
+        } catch {
+          // ignore subtitle probe failures, keep sources
+        }
+      }
       return {
         sources,
+        subtitles,
         referer: REFERER,
         server: chosen.provider?.id || (isMovie ? 'singularity' : 'evion'),
         servers: (data.servers || []).map((s) => s.id),

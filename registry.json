@@ -1,6 +1,6 @@
 {
-  "version": 76,
-  "updatedAt": "2026-12-06T01:25:50Z",
+  "version": 77,
+  "updatedAt": "2026-12-09T13:57:41Z",
   "providers": [
     {
       "id": "megaplay",
@@ -234,9 +234,9 @@
     {
       "id": "movybz",
       "label": "Movy",
-      "version": "1.0.3",
-      "entry": "providers/tv/movy-1.0.3.mjs",
-      "sha256": "137220f8105caa0fb8c1325672890da9b1f506d48502ea0a097c67c4609f6cb5",
+      "version": "1.0.4",
+      "entry": "providers/tv/movy-1.0.4.mjs",
+      "sha256": "3ad77afff183d123839e3dffaf03641c13d65a2ad6d92ce951e81a2f0ffcc2d3",
       "mature": false,
       "kind": "tv",
       "tier": "direct",
@@ -245,9 +245,9 @@
     {
       "id": "vidly-tv",
       "label": "Vidly (Edge)",
-      "version": "1.0.0",
-      "entry": "providers/tv/vidly-1.0.0.mjs",
-      "sha256": "c80126134224e6e4898cce6137a76a0d3c6a4aed24ed538b9942501edf193c31",
+      "version": "1.0.1",
+      "entry": "providers/tv/vidly-1.0.1.mjs",
+      "sha256": "21822ad579ca4da3d30d986293e84a0dc94f39d4893e9ff44fd35629004fa68d",
       "mature": false,
       "kind": "tv",
       "tier": "direct",
@@ -262,9 +262,9 @@
     {
       "id": "vixsrc",
       "label": "VixSrc (HLS)",
-      "version": "1.0.4",
-      "entry": "providers/tv/vixsrc-1.0.4.mjs",
-      "sha256": "e3d3ed2ba071a5aab79ef97ef661e522af4235fd138229193a96fdf7b41a8c87",
+      "version": "1.0.5",
+      "entry": "providers/tv/vixsrc-1.0.5.mjs",
+      "sha256": "2f1b087dd8c223a77e6e43ec13474c96ef109d94f05ae79e4525ff5f3f0b6ba0",
       "mature": false,
       "kind": "tv",
       "tier": "direct",
@@ -273,39 +273,19 @@
     {
       "id": "embedmaster",
       "label": "EmbedMaster",
-      "version": "1.1.1",
-      "entry": "providers/tv/embedmaster-1.1.1.mjs",
+      "version": "1.1.2",
+      "entry": "providers/tv/embedmaster-1.1.2.mjs",
       "mature": false,
       "kind": "tv",
       "tier": "direct",
       "enabledByDefault": true,
-      "sha256": "26abf0e7d93d27ce9b2bfa3660d95358275651c110efbb06e07153ba8a364f78"
+      "sha256": "64c6c2acee351fb0456a72da0c44be8eea53509608b883e7b12de99bb66d793c"
     },
     {
       "id": "vidfast",
       "label": "VidFast",
       "version": "1.0.0",
       "embedBase": "https://vidfast.pro",
-      "mature": false,
-      "kind": "tv",
-      "tier": "embed",
-      "enabledByDefault": true
-    },
-    {
-      "id": "videasy",
-      "label": "VidEasy",
-      "version": "1.0.0",
-      "embedBase": "https://player.videasy.to",
-      "mature": false,
-      "kind": "tv",
-      "tier": "embed",
-      "enabledByDefault": true
-    },
-    {
-      "id": "vidrock",
-      "label": "VidRock",
-      "version": "1.0.0",
-      "embedBase": "https://vidrock.ru",
       "mature": false,
       "kind": "tv",
       "tier": "embed",
@@ -337,16 +317,6 @@
       "label": "VidLink",
       "version": "1.0.0",
       "embedBase": "https://vidlink.pro",
-      "mature": false,
-      "kind": "tv",
-      "tier": "embed",
-      "enabledByDefault": true
-    },
-    {
-      "id": "moviesapi",
-      "label": "MoviesAPI",
-      "version": "1.0.0",
-      "embedBase": "https://moviesapi.to",
       "mature": false,
       "kind": "tv",
       "tier": "embed",

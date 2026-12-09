@@ -39,7 +39,7 @@ export default function createProvider(ctx) {
       const playlist = html.match(/url\s*:\s*["']([^"']+)/)?.[1]
       if (!token || !expires || !playlist) return null
       const sep = playlist.includes('?') ? '&' : '?'
-      const masterUrl = `${playlist}${sep}token=${token}&expires=${expires}&h=1`
+      const masterUrl = `${playlist}${sep}token=${token}&expires=${expires}`
       const plRes = await scraping({
         url: masterUrl,
         headers: { ...HEADERS, Referer: pageUrl, Accept: '*/*' },

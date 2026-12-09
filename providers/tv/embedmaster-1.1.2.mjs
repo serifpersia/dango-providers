@@ -200,9 +200,11 @@ async function playlistVariants(url) {
   if (!body.includes('#EXTM3U')) return null
   const out = []
   const lines = body.split('\n')
+  let index = -1
   for (let i = 0; i < lines.length; i++) {
     const attrs = lines[i].match(/^#EXT-X-STREAM-INF:(.*)$/)?.[1]
     if (!attrs) continue
+    index += 1
     const uri = lines[i + 1]?.trim()
     if (!uri || uri.startsWith('#')) continue
     out.push({
@@ -211,6 +213,7 @@ async function playlistVariants(url) {
         : 'auto',
       url: new URL(uri, res.url || url).href,
       height: Number(attrs.match(/RESOLUTION=\d+x(\d+)/)?.[1] || 0),
+      index,
     })
   }
   return out
@@ -267,10 +270,11 @@ async function buildSources(row, cfg) {
     const variants = await playlistVariants(hit.url)
     if (!variants) return null
     sources.push({ url: hit.url, quality: 'Auto', type: 'hls' })
-    for (const v of variants.sort((a, b) => b.height - a.height)) {
-      sources.push({ url: v.url, quality: v.label, type: 'hls' })
+    const ordered = variants.sort((a, b) => b.height - a.height)
+    for (const v of ordered) {
+      sources.push({ url: `${hit.url}#v=${v.index}`, quality: v.label, type: 'hls' })
     }
-    probe = await playlistSegments(sources[1] ? sources[1].url : hit.url)
+    probe = await playlistSegments(ordered[0] ? ordered[0].url : hit.url)
   } else {
     const head = await fetch(hit.url, {
       method: 'HEAD',

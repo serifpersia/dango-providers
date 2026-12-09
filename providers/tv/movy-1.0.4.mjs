@@ -267,7 +267,17 @@ export default function createProvider(_ctx) {
         }
       }
       if (sources.length === 0) return null
-      return { sources, audioTracks }
+      const subtitles = (Array.isArray(data.subtitles) ? data.subtitles : [])
+        .filter((s) => s && typeof s.url === 'string' && /^https?:\/\//i.test(s.url))
+        .map((s) => {
+          const language = String(s.language || s.lang || 'und')
+          return {
+            language,
+            label: String(s.label || s.name || language.toUpperCase()),
+            url: String(s.url),
+          }
+        })
+      return { sources, audioTracks, subtitles }
     } catch {
       return null
     }

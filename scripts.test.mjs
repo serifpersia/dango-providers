@@ -99,7 +99,10 @@ test('release copies the module without changing published bytes; hash checks fa
 test('EmbedMaster contains upstream script loops and keeps its host responsive', (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'provider-worker-'))
   t.after(() => fs.rmSync(root, { recursive: true, force: true }))
-  const moduleUrl = new URL('providers/tv/embedmaster-1.1.1.mjs', import.meta.url).href
+  const registry = JSON.parse(fs.readFileSync(new URL('registry.json', import.meta.url), 'utf8'))
+  const embed = registry.providers.find((p) => p.id === 'embedmaster' && p.entry)
+  assert.ok(embed, 'embedmaster entry missing from registry')
+  const moduleUrl = new URL(embed.entry, import.meta.url).href
   const cfg = { feedUrl: 'https://fixture/feed', scrapeToken: 'token', resolveUrl: '/resolve' }
   const plain = `__EM_PLAYER__=${JSON.stringify(cfg)};`
   const bytes = Buffer.from(plain, 'utf8').map((byte, i) => byte ^ ((3 + i) & 255))
