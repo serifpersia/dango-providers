@@ -1,6 +1,6 @@
 {
-  "version": 77,
-  "updatedAt": "2026-12-09T13:57:41Z",
+  "version": 78,
+  "updatedAt": "2026-12-12T01:15:00Z",
   "providers": [
     {
       "id": "megaplay",
@@ -195,22 +195,50 @@
       "enabledByDefault": true
     },
     {
+      "id": "mangafire",
+      "label": "MangaFire",
+      "version": "1.0.0",
+      "entry": "providers/manga/mangafire-1.0.0.mjs",
+      "sha256": "7269918a92f4eac57b34a7000df269061806df83803f981dbad791d8659a4c14",
+      "mature": false,
+      "proxy": {
+        "suffixes": [".mfcdn1.xyz"],
+        "referer": "https://mangafire.to/",
+        "origin": "https://mangafire.to"
+      },
+      "image": { "referer": "https://mangafire.to/" },
+      "kind": "manga",
+      "enabledByDefault": true
+    },
+    {
+      "id": "mangadot",
+      "label": "MangaDot",
+      "version": "1.0.0",
+      "entry": "providers/manga/mangadot-1.0.0.mjs",
+      "sha256": "e4a485ffade6a46db78b05a58f9c256e2c8ab76de7ce6b57e5b47541fe2de5ab",
+      "mature": false,
+      "kind": "manga",
+      "enabledByDefault": true
+    },
+    {
       "id": "mangadex",
       "label": "MangaDex",
-      "version": "1.0.0",
-      "entry": "providers/manga/mangadex-1.0.0.mjs",
-      "sha256": "0444587fba3cf7880c8ab1e03a2ba8b36b2c8fa0924bc17f6f345e2bad429049",
+      "version": "1.0.1",
+      "entry": "providers/manga/mangadex-1.0.1.mjs",
+      "sha256": "a519306d1dbd0e4dfffe9e821a3086377c6a30a3c2d1afbecf98960b1ab2ece6",
       "mature": false,
+      "image": { "referer": "https://mangadex.org/", "ua": true },
       "kind": "manga",
       "enabledByDefault": true
     },
     {
       "id": "mangapill",
       "label": "MangaPill",
-      "version": "1.0.1",
-      "entry": "providers/manga/mangapill-1.0.1.mjs",
-      "sha256": "3b553b3f9c6b1da2f114f4cc2b47ea5b9076d9122baa7a904557b3e5d7560f27",
+      "version": "1.0.2",
+      "entry": "providers/manga/mangapill-1.0.2.mjs",
+      "sha256": "926584fe6ae00d9326b2b79318db40f152fb5559eb827bf8eb7f725d0bb1306d",
       "mature": false,
+      "image": { "referer": "https://www.mangapill.com/" },
       "kind": "manga",
       "enabledByDefault": true
     },

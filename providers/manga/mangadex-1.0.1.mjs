@@ -209,11 +209,37 @@ export default function createProvider(ctx) {
     }
   }
 
+  function getFilters() {
+    return {
+      sortOptions: [
+        { value: 'popular', label: 'Popular' },
+        { value: 'latest', label: 'Latest' },
+        { value: 'rating', label: 'Top Rated' },
+        { value: 'followed', label: 'Most Followed' },
+      ],
+      statusOptions: [
+        { value: '', label: 'Any Status' },
+        { value: 'ongoing', label: 'Ongoing' },
+        { value: 'completed', label: 'Completed' },
+        { value: 'hiatus', label: 'Hiatus' },
+        { value: 'cancelled', label: 'Cancelled' },
+      ],
+      ratingOptions: [
+        { value: 'safe', label: 'Safe' },
+        { value: 'suggestive', label: 'Suggestive' },
+        { value: 'erotica', label: 'Erotica' },
+        { value: 'pornographic', label: 'Pornographic' },
+      ],
+      safeRatingOptions: [{ value: 'safe', label: 'Safe' }],
+    }
+  }
+
   return {
     name: 'mangadex',
     search,
     getDetail,
     getChapters,
     getPages,
+    getFilters,
   }
 }

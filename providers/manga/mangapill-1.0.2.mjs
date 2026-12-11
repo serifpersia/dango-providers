@@ -60,8 +60,6 @@ export default function createProvider(ctx) {
     if ([...params.keys()].length === 0) {
       params.set('type', 'manga')
     }
-    // the site has no sort parameter - "latest" is its own new-manga list,
-    // which cannot be filtered or paginated
     const latest = sort === 'latest' && !query.trim() && !type && !status
     if (!latest && page > 1) params.set('page', String(page))
     const url = latest ? `${BASE}/mangas/new` : `${BASE}/search?${params.toString()}`
@@ -184,11 +182,35 @@ export default function createProvider(ctx) {
     }
   }
 
+  function getFilters() {
+    return {
+      sortOptions: [
+        { value: 'popular', label: 'Popular' },
+        { value: 'latest', label: 'Latest' },
+      ],
+      statusOptions: [
+        { value: '', label: 'Any Status' },
+        { value: 'publishing', label: 'Publishing' },
+        { value: 'finished', label: 'Finished' },
+        { value: 'on hiatus', label: 'On Hiatus' },
+        { value: 'discontinued', label: 'Discontinued' },
+      ],
+      typeOptions: [
+        { value: '', label: 'All Types' },
+        { value: 'manga', label: 'Manga' },
+        { value: 'novel', label: 'Novel' },
+        { value: 'one-shot', label: 'One-Shot' },
+        { value: 'doujinshi', label: 'Doujinshi' },
+      ],
+    }
+  }
+
   return {
     name: 'mangapill',
     search,
     getDetail,
     getChapters,
     getPages,
+    getFilters,
   }
 }
