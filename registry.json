@@ -1,6 +1,6 @@
 {
-  "version": 78,
-  "updatedAt": "2026-12-12T01:15:00Z",
+  "version": 79,
+  "updatedAt": "2026-12-12T13:07:15Z",
   "providers": [
     {
       "id": "megaplay",
@@ -161,6 +161,58 @@
       "enabledByDefault": true
     },
     {
+      "id": "anizone",
+      "label": "AniZone",
+      "version": "1.0.1",
+      "entry": "providers/anime/anizone-1.0.1.mjs",
+      "sha256": "a5708689e79e16b08c941bb221c30ae4d4e56878363c21ae06a233d22a1aade4",
+      "mature": false,
+      "proxy": {
+        "suffixes": [
+          ".streamzone1.site",
+          ".nekostream.site",
+          ".nukitashith.top",
+          ".aniwatchtv.site"
+        ],
+        "scrape": true
+      },
+      "sub": "soft",
+      "tier": "direct",
+      "modes": ["sub"],
+      "enabledByDefault": true
+    },
+    {
+      "id": "mkissa",
+      "label": "MKissa",
+      "version": "1.0.3",
+      "entry": "providers/anime/mkissa-1.0.3.mjs",
+      "sha256": "cbbf37cfa259d4a18408996831e0c28470053e8cd6a90e2f2fab1ad2e0ba3559",
+      "mature": false,
+      "kind": "anime",
+      "sub": "hard",
+      "tier": "direct",
+      "modes": ["sub", "dub"],
+      "enabledByDefault": true
+    },
+    {
+      "id": "mmani",
+      "label": "MMani",
+      "version": "1.0.0",
+      "entry": "providers/anime/mmani-1.0.0.mjs",
+      "sha256": "7374718ebc338d283727b729653d22823646aa87d887389eeec708cf43431ef2",
+      "mature": false,
+      "proxy": {
+        "suffixes": [".anien.top", ".23t3k20.top"],
+        "referer": "https://play.anien.top/",
+        "origin": "https://play.anien.top"
+      },
+      "sub": "soft",
+      "tier": "direct",
+      "modes": ["sub"],
+      "enabledByDefault": true,
+      "kind": "anime"
+    },
+    {
       "id": "jasmr",
       "label": "JapaneseASMR",
       "version": "1.0.1",
@@ -206,7 +258,9 @@
         "referer": "https://mangafire.to/",
         "origin": "https://mangafire.to"
       },
-      "image": { "referer": "https://mangafire.to/" },
+      "image": {
+        "referer": "https://mangafire.to/"
+      },
       "kind": "manga",
       "enabledByDefault": true
     },
@@ -227,7 +281,10 @@
       "entry": "providers/manga/mangadex-1.0.1.mjs",
       "sha256": "a519306d1dbd0e4dfffe9e821a3086377c6a30a3c2d1afbecf98960b1ab2ece6",
       "mature": false,
-      "image": { "referer": "https://mangadex.org/", "ua": true },
+      "image": {
+        "referer": "https://mangadex.org/",
+        "ua": true
+      },
       "kind": "manga",
       "enabledByDefault": true
     },
@@ -238,7 +295,9 @@
       "entry": "providers/manga/mangapill-1.0.2.mjs",
       "sha256": "926584fe6ae00d9326b2b79318db40f152fb5559eb827bf8eb7f725d0bb1306d",
       "mature": false,
-      "image": { "referer": "https://www.mangapill.com/" },
+      "image": {
+        "referer": "https://www.mangapill.com/"
+      },
       "kind": "manga",
       "enabledByDefault": true
     },
@@ -320,27 +379,6 @@
       "enabledByDefault": true
     },
     {
-      "id": "anizone",
-      "label": "AniZone",
-      "version": "1.0.1",
-      "entry": "providers/anime/anizone-1.0.1.mjs",
-      "sha256": "a5708689e79e16b08c941bb221c30ae4d4e56878363c21ae06a233d22a1aade4",
-      "mature": false,
-      "proxy": {
-        "suffixes": [
-          ".streamzone1.site",
-          ".nekostream.site",
-          ".nukitashith.top",
-          ".aniwatchtv.site"
-        ],
-        "scrape": true
-      },
-      "sub": "soft",
-      "tier": "direct",
-      "modes": ["sub"],
-      "enabledByDefault": true
-    },
-    {
       "id": "vidlink",
       "label": "VidLink",
       "version": "1.0.0",
@@ -404,35 +442,19 @@
       "enabledByDefault": true
     },
     {
-      "id": "mkissa",
-      "label": "MKissa",
-      "version": "1.0.3",
-      "entry": "providers/anime/mkissa-1.0.3.mjs",
-      "sha256": "cbbf37cfa259d4a18408996831e0c28470053e8cd6a90e2f2fab1ad2e0ba3559",
-      "mature": false,
-      "kind": "anime",
-      "sub": "hard",
-      "tier": "direct",
-      "modes": ["sub", "dub"],
-      "enabledByDefault": true
-    },
-    {
-      "id": "mmani",
-      "label": "MMani",
+      "id": "cinelite-tv",
+      "label": "CineLite",
       "version": "1.0.0",
-      "entry": "providers/anime/mmani-1.0.0.mjs",
-      "sha256": "7374718ebc338d283727b729653d22823646aa87d887389eeec708cf43431ef2",
+      "entry": "providers/tv/cinelite-1.0.0.mjs",
+      "sha256": "48ea70dcf18fc0dbc4f314cf4038949e523cf7ee0a2e1aa90ca502c7961004a9",
       "mature": false,
-      "proxy": {
-        "suffixes": [".anien.top", ".23t3k20.top"],
-        "referer": "https://play.anien.top/",
-        "origin": "https://play.anien.top"
-      },
-      "sub": "soft",
-      "tier": "direct",
-      "modes": ["sub"],
+      "kind": "tv",
+      "tier": "cookie",
       "enabledByDefault": true,
-      "kind": "anime"
+      "proxy": {
+        "hosts": ["media.silvered.lol"],
+        "suffixes": [".silvered.lol"]
+      }
     }
   ]
 }
