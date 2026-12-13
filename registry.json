@@ -1,6 +1,6 @@
 {
-  "version": 80,
-  "updatedAt": "2026-12-13T11:28:02Z",
+  "version": 81,
+  "updatedAt": "2026-12-13T20:44:38Z",
   "providers": [
     {
       "id": "megaplay",
@@ -34,11 +34,26 @@
       "sha256": "26c236ea5fffec640b26b61d5dfcdd8ccf27248918e018dcab34fe83c92efce3",
       "mature": false,
       "kind": "anime",
+      "proxy": { "suffixes": [".settlar.io"], "scrape": true },
+      "sub": "mixed",
+      "tier": "direct",
+      "modes": ["sub", "dub"],
+      "enabledByDefault": true
+    },
+    {
+      "id": "pahenime",
+      "label": "Pahenime",
+      "version": "1.0.0",
+      "entry": "providers/anime/pahenime-1.0.0.mjs",
+      "sha256": "ff923bcd7457929812bd448e2e0d8cd9cf49095785271402d4500582005d0547",
+      "mature": false,
+      "kind": "anime",
       "proxy": {
-        "suffixes": [".settlar.io"],
+        "suffixes": [".iloveuwu.top", ".enhancedmode.top"],
+        "referer": "https://pahenime.com/",
         "scrape": true
       },
-      "sub": "mixed",
+      "sub": "hard",
       "tier": "direct",
       "modes": ["sub", "dub"],
       "enabledByDefault": true
@@ -126,10 +141,7 @@
       "sha256": "4fdeb1abce24153fb0f18aafa384e8b9dbf7366003afd852a400c8408585d22d",
       "mature": false,
       "kind": "anime",
-      "proxy": {
-        "suffixes": [".animeya.cc"],
-        "referer": "https://animeya.cc/"
-      },
+      "proxy": { "suffixes": [".animeya.cc"], "referer": "https://animeya.cc/" },
       "sub": "mixed",
       "tier": "embed",
       "modes": ["sub", "dub"],
@@ -163,7 +175,7 @@
       "sub": "mixed",
       "tier": "direct",
       "modes": ["sub", "dub"],
-      "enabledByDefault": true
+      "enabledByDefault": false
     },
     {
       "id": "anizone",
@@ -264,9 +276,7 @@
         "referer": "https://mangafire.to/",
         "origin": "https://mangafire.to"
       },
-      "image": {
-        "referer": "https://mangafire.to/"
-      },
+      "image": { "referer": "https://mangafire.to/" },
       "kind": "manga",
       "enabledByDefault": true
     },
@@ -287,10 +297,7 @@
       "entry": "providers/manga/mangadex-1.0.1.mjs",
       "sha256": "a519306d1dbd0e4dfffe9e821a3086377c6a30a3c2d1afbecf98960b1ab2ece6",
       "mature": false,
-      "image": {
-        "referer": "https://mangadex.org/",
-        "ua": true
-      },
+      "image": { "referer": "https://mangadex.org/", "ua": true },
       "kind": "manga",
       "enabledByDefault": true
     },
@@ -301,9 +308,7 @@
       "entry": "providers/manga/mangapill-1.0.2.mjs",
       "sha256": "926584fe6ae00d9326b2b79318db40f152fb5559eb827bf8eb7f725d0bb1306d",
       "mature": false,
-      "image": {
-        "referer": "https://www.mangapill.com/"
-      },
+      "image": { "referer": "https://www.mangapill.com/" },
       "kind": "manga",
       "enabledByDefault": true
     },
@@ -367,11 +372,7 @@
       "kind": "tv",
       "tier": "direct",
       "enabledByDefault": true,
-      "proxy": {
-        "hosts": ["cno.to"],
-        "referer": "https://cno.to/",
-        "origin": "https://cno.to/"
-      }
+      "proxy": { "hosts": ["cno.to"], "referer": "https://cno.to/", "origin": "https://cno.to/" }
     },
     {
       "id": "cinesrc",
@@ -416,10 +417,7 @@
       "kind": "tv",
       "tier": "cookie",
       "enabledByDefault": true,
-      "proxy": {
-        "hosts": ["media.silvered.lol"],
-        "suffixes": [".silvered.lol"]
-      }
+      "proxy": { "hosts": ["media.silvered.lol"], "suffixes": [".silvered.lol"] }
     },
     {
       "id": "vidly",
