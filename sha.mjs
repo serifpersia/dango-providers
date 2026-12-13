@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { format, resolveConfig } from 'prettier'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const args = process.argv.slice(2)
@@ -120,9 +121,11 @@ if (opts.write) {
   if (changed > 0) {
     registry.updatedAt = new Date().toISOString().replace(/\.\d+Z$/, 'Z')
     registry.version++
-    const raw = readFileSync(opts.registry, 'utf8')
-    const indent = raw.match(/^ +"/m)?.[0].length - 1 || 2
-    writeFileSync(opts.registry, JSON.stringify(registry, null, Math.min(indent, 8)) + '\n')
+    const config = (await resolveConfig(opts.registry)) || {}
+    writeFileSync(
+      opts.registry,
+      await format(JSON.stringify(registry), { ...config, parser: 'json' })
+    )
   }
   console.log(`${changed} entr${changed === 1 ? 'y' : 'ies'} updated`)
 }
