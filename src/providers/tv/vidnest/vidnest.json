@@ -1,0 +1,8 @@
+{
+  "label": "VidNest",
+  "version": "1.0.0",
+  "embedBase": "https://vidnest.fun",
+  "mature": false,
+  "tier": "embed",
+  "enabledByDefault": true
+}

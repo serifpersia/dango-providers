@@ -1,0 +1,22 @@
+{
+  "label": "KickAssAnime",
+  "version": "1.0.0",
+  "mature": false,
+  "proxy": {
+    "hosts": [
+      "hls.krussdomi.com",
+      "subst.krussdomi.com",
+      "krussdomi.com",
+      "st1.advancedairesearchlab.xyz",
+      "st1.habibikun.xyz",
+      "st1.babybayw.xyz",
+      "st1.narutokun.xyz"
+    ],
+    "referer": "https://krussdomi.com/",
+    "origin": "https://krussdomi.com"
+  },
+  "sub": "soft",
+  "tier": "direct",
+  "modes": ["sub", "dub"],
+  "enabledByDefault": true
+}

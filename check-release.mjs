@@ -3,8 +3,9 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import path from 'node:path'
+import { nextVersion } from './build.mjs'
 
-export function validateRelease(previous, current, changedFiles, deletedFiles = []) {
+export function validateRelease(previous, current, changedFiles = [], deletedFiles = []) {
   assert.equal(
     changedFiles.length,
     0,
@@ -34,6 +35,15 @@ export function validateRelease(previous, current, changedFiles, deletedFiles = 
         entry.embedBase,
         old.embedBase,
         `${entry.id}: new embedBase requires a new provider version`
+      )
+    }
+    const previousSameId = previous.providers.find((p) => p.id === entry.id)
+    if (previousSameId && previousSameId.version !== entry.version) {
+      const expected = nextVersion(previousSameId.version)
+      assert.equal(
+        entry.version,
+        expected,
+        `${entry.id}: next version must be ${expected}; patch must be 0-9 and 1.0.9 is followed by 1.1.0`
       )
     }
   }

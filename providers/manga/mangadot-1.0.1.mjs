@@ -8,7 +8,11 @@ export default function createProvider(ctx) {
 
   async function getJson(url) {
     const res = await fetch(url, {
-      headers: { 'User-Agent': UA, Accept: 'application/json' },
+      headers: {
+        'User-Agent': UA,
+        Accept: 'application/json',
+        Referer: `${BASE}/`,
+      },
       signal: AbortSignal.timeout(20000),
     })
     if (!res.ok) throw new Error(`MangaDot HTTP ${res.status}: ${url}`)
@@ -147,29 +151,8 @@ export default function createProvider(ctx) {
     const cached = cache.get(cacheKey)
     if (cached) return cached
     try {
-      const res = await fetch(`${BASE}/chapter/${chapterId}?source=user`, {
-        headers: {
-          'User-Agent': UA,
-          Referer: `${BASE}/`,
-          Accept: 'text/html',
-        },
-        signal: AbortSignal.timeout(20000),
-      })
-      if (!res.ok) throw new Error(`MangaDot HTTP ${res.status}: chapter ${chapterId}`)
-      const html = await res.text()
-      const found = new Set()
-      for (const m of html.matchAll(/\/chapters\/[^\s"'<>\\]+?\.(?:jpg|jpeg|png|webp|avif)/gi)) {
-        found.add(m[0])
-      }
-      const pages = [...found]
-        .sort((a, b) => {
-          const pa = a.match(/\/(\d+)\.[a-z]+$/i)
-          const pb = b.match(/\/(\d+)\.[a-z]+$/i)
-          const na = pa ? parseInt(pa[1], 10) : 0
-          const nb = pb ? parseInt(pb[1], 10) : 0
-          return na - nb || a.localeCompare(b)
-        })
-        .map((p) => abs(p))
+      const data = await getJson(`${BASE}/api/uploads/${chapterId}/images`)
+      const pages = (data.images || []).map((p) => abs(p.url)).filter(Boolean)
       cache.set(cacheKey, pages, 1800)
       return pages
     } catch (err) {

@@ -1,0 +1,9 @@
+{
+  "label": "AnimeGG",
+  "version": "1.0.1",
+  "mature": false,
+  "sub": "hard",
+  "tier": "direct",
+  "modes": ["sub", "dub"],
+  "enabledByDefault": true
+}

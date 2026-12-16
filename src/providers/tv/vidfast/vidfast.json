@@ -1,0 +1,8 @@
+{
+  "label": "VidFast",
+  "version": "1.0.0",
+  "embedBase": "https://vidfast.pro",
+  "mature": false,
+  "tier": "embed",
+  "enabledByDefault": true
+}

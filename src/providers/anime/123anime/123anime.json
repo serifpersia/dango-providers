@@ -1,0 +1,9 @@
+{
+  "label": "123Anime",
+  "version": "1.0.1",
+  "mature": false,
+  "sub": "mixed",
+  "tier": "direct",
+  "modes": ["sub", "dub"],
+  "enabledByDefault": false
+}

@@ -1,0 +1,8 @@
+{
+  "label": "VidZee",
+  "version": "1.0.0",
+  "embedBase": "https://player.vidzee.wtf/embed",
+  "mature": false,
+  "tier": "embed",
+  "enabledByDefault": true
+}

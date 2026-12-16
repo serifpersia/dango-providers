@@ -1,0 +1,13 @@
+{
+  "label": "CineJoy",
+  "version": "1.0.0",
+  "mature": false,
+  "tier": "direct",
+  "enabledByDefault": true,
+  "proxy": {
+    "hosts": ["lightspeed.st", "ferb.st", "shegu.net", "bright67.online", "subtitles.vidy.st"],
+    "suffixes": [".lightspeed.st", ".ferb.st", ".shegu.net", ".bright67.online", ".vidy.st"],
+    "referer": "https://cinejoy.pk/",
+    "origin": "https://cinejoy.pk"
+  }
+}

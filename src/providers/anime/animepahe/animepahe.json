@@ -1,0 +1,19 @@
+{
+  "label": "AnimePahe",
+  "version": "1.0.2",
+  "mature": false,
+  "proxy": {
+    "hosts": ["animepahe.pw", "animepahe.ru", "kwik.cx", "kwik.si", "kwik.pro"],
+    "suffixes": [".uwucdn.top", ".owocdn.top", ".animepahe.pw", ".animepahe.ru"],
+    "referer": "https://animepahe.pw/",
+    "origin": "https://animepahe.pw",
+    "originFromReferer": true,
+    "scrape": true,
+    "cfCookie": true,
+    "embedPatch": true
+  },
+  "sub": "hard",
+  "tier": "cookie",
+  "modes": ["sub", "dub"],
+  "enabledByDefault": true
+}

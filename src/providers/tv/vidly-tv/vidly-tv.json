@@ -1,0 +1,13 @@
+{
+  "label": "Vidly (Edge)",
+  "version": "1.0.1",
+  "mature": false,
+  "tier": "direct",
+  "enabledByDefault": true,
+  "proxy": {
+    "hosts": ["img.rousav.tech", "gzip.rousav.tech"],
+    "suffixes": [".rousav.tech"],
+    "referer": "https://vidly.pro/",
+    "origin": "https://vidly.pro"
+  }
+}

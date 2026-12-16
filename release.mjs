@@ -1,55 +1,59 @@
 import assert from 'node:assert/strict'
-import { copyFileSync, constants, readFileSync, writeFileSync } from 'node:fs'
-import { execFileSync } from 'node:child_process'
+import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { format, resolveConfig } from 'prettier'
+import { buildProviders, nextVersion } from './build.mjs'
 
-export function prepareRelease(root, id, version) {
+export async function prepareRelease(root, id, version) {
+  const sourceRoot = path.join(root, 'src', 'providers')
+  let metaPath = null
+  if (fs.existsSync(sourceRoot)) {
+    for (const kind of fs.readdirSync(sourceRoot, { withFileTypes: true })) {
+      if (!kind.isDirectory()) continue
+      const candidate = path.join(sourceRoot, kind.name, id, `${id}.json`)
+      if (fs.existsSync(candidate)) {
+        metaPath = candidate
+        break
+      }
+    }
+  }
+  assert.ok(metaPath, `Unknown provider: ${id}`)
+  const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'))
+  const expected = nextVersion(meta.version)
+  const targetVersion = version ?? expected
   assert.match(
-    version,
+    targetVersion,
     /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.[0-9]$/,
     'Use major.minor.patch with patch 0-9; 1.0.9 is followed by 1.1.0'
   )
-  const registryPath = path.join(root, 'registry.json')
-  const registry = JSON.parse(readFileSync(registryPath, 'utf8'))
-  const entry = registry.providers.find((p) => p.id === id)
-  assert.ok(entry, `Unknown provider: ${id}`)
-  const oldVersion = entry.version.split('.').map(Number)
-  const nextVersion = version.split('.').map(Number)
-  const firstDifference = nextVersion.findIndex((n, i) => n !== oldVersion[i])
-  assert.ok(
-    firstDifference >= 0 && nextVersion[firstDifference] > oldVersion[firstDifference],
-    'New version must be greater than the current version'
+  assert.equal(
+    targetVersion,
+    expected,
+    `${id}: next version must be ${expected}; patch must be 0-9 and 1.0.9 is followed by 1.1.0`
   )
-  if (!entry.embedBase) {
-    assert.ok(entry.entry && !entry.entry.includes('://'), 'Release a local module entry')
-    const name = path.posix.basename(entry.entry, '.mjs').replace(/-\d+\.\d+\.\d+$/, '')
-    const target = path.posix.join(path.posix.dirname(entry.entry), `${name}-${version}.mjs`)
-    assert.ok(
-      path.resolve(root, target).startsWith(path.resolve(root) + path.sep),
-      'Module must stay inside the repository'
-    )
-    copyFileSync(
-      path.resolve(root, entry.entry),
-      path.resolve(root, target),
-      constants.COPYFILE_EXCL
-    )
-    entry.entry = target
+  const original = fs.readFileSync(metaPath, 'utf8')
+  meta.version = targetVersion
+  const config = (await resolveConfig(metaPath)) || {}
+  const output = await format(JSON.stringify(meta), { ...config, parser: 'json' })
+  fs.writeFileSync(metaPath, output)
+  let result
+  try {
+    result = await buildProviders(root)
+  } catch (e) {
+    fs.writeFileSync(metaPath, original)
+    throw e
   }
-  entry.version = version
-  registry.version++
-  registry.updatedAt = new Date().toISOString().replace(/\.\d+Z$/, 'Z')
-  writeFileSync(registryPath, JSON.stringify(registry, null, 2) + '\n')
-  return entry
+  const entry = result.providers.find((provider) => provider.id === id)
+  return entry ?? { id, version: targetVersion, ...meta }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const root = fileURLToPath(new URL('.', import.meta.url))
   const [, , id, version] = process.argv
-  assert.ok(id && version, 'Usage: node release.mjs <provider-id> <new-version>')
-  execFileSync(process.execPath, [path.join(root, 'check-release.mjs')], { stdio: 'inherit' })
-  const entry = prepareRelease(root, id, version)
+  assert.ok(id, 'Usage: node release.mjs <provider-id> [new-version]')
+  const entry = await prepareRelease(root, id, version)
   console.log(
-    `Prepared ${entry.id} ${entry.version}. Edit ${entry.entry || 'embedBase'}, then run npm run sha:write and npm run check.`
+    `Released ${entry.id} ${entry.version} (${entry.entry ?? entry.embedBase ?? 'draft'}). Run npm run check.`
   )
 }

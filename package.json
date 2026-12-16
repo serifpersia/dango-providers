@@ -5,21 +5,22 @@
     "node": ">=22.12"
   },
   "scripts": {
+    "build": "node build.mjs",
+    "build:check": "node build.mjs --check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "sha": "node sha.mjs",
-    "sha:write": "node sha.mjs --write",
     "release": "node release.mjs",
     "test": "node --test scripts.test.mjs",
     "check:release": "node check-release.mjs",
     "check:host": "node --import ../dango/server/node_modules/tsx/dist/loader.mjs check-host.mjs ../dango",
-    "check": "npm run lint && npm run format:check && npm run sha && npm run check:release && npm test"
+    "check": "npm run lint && npm run format:check && npm run build:check && npm run check:release && npm test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "cheerio": "^1.2.0",
+    "esbuild": "^0.28.2",
     "eslint": "^10.2.1",
     "globals": "^17.5.0",
     "got-scraping": "^4.2.2",

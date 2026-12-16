@@ -11,6 +11,7 @@
 //   node probe.mjs movybz --title "Breaking Bad" --type tv --season 1 --episode 1
 //   node probe.mjs vixsrc --tmdb 27205 --type movie
 //   node probe.mjs embedmaster --tmdb 1396 --type tv --season 1 --episode 1
+//   node probe.mjs animegg --registry path/to/registry.json
 //
 // Statuses: PASS | FAIL | SKIP (nothing found, needs manual --title) |
 // AUTH (site demands cookie, rerun with --cookie) |
@@ -26,6 +27,14 @@ import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import readline from 'node:readline'
 import { pathToFileURL, fileURLToPath } from 'node:url'
+import { buildQueryVariants, pickBestMatch } from './src/lib/title-matching.mjs'
+import {
+  validateMangaDetail,
+  validateMangaPages,
+  validateMangaSearchResult,
+  validateTvSources,
+  validateVideoStreams,
+} from './validate.mjs'
 
 const require = createRequire(import.meta.url)
 
@@ -59,6 +68,8 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--season') opts.season = args[++i]
   else if (a.startsWith('--server=')) opts.server = a.slice(9)
   else if (a === '--server') opts.server = args[++i]
+  else if (a.startsWith('--registry=')) opts.registry = a.slice(11)
+  else if (a === '--registry') opts.registry = args[++i]
   else if (a.startsWith('--')) {
     console.error(`unknown flag ${a}`)
     process.exit(2)
@@ -78,7 +89,9 @@ if (process.env.PROBE_DEBUG) {
   )
 }
 
-const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'registry.json'), 'utf8'))
+const registryPath = opts.registry ? path.resolve(opts.registry) : path.join(ROOT, 'registry.json')
+const registryRoot = path.dirname(registryPath)
+const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'))
 
 if (opts.list) {
   for (const p of registry.providers) console.log(`${p.id} ${p.version} [${p.kind ?? 'anime'}]`)
@@ -136,37 +149,6 @@ async function getGotScraping() {
     }
   }
   return gotScrapingMod
-}
-
-function normalizeTitle(s) {
-  return String(s || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-}
-
-function buildQueryVariants(title, romaji) {
-  return [...new Set([title, romaji].filter((t) => t && String(t).trim()))]
-}
-
-function pickBestMatch(candidates, targets) {
-  const norm = targets.map(normalizeTitle).filter(Boolean)
-  let best = null
-  for (const c of candidates) {
-    const t = normalizeTitle(c.title)
-    if (!t) continue
-    let score = -1
-    for (const q of norm) {
-      if (t === q) score = Math.max(score, 3)
-      else if (t.startsWith(q) || q.startsWith(t)) score = Math.max(score, 2)
-      else if (t.includes(q) || q.includes(t)) score = Math.max(score, 1)
-    }
-    if (score > (best?.score ?? -1)) best = { item: c, score }
-  }
-  return best && best.score >= 0 ? best : null
 }
 
 function parseMalId(id) {
@@ -459,6 +441,12 @@ async function testVideo(p, factory) {
   notes.push(`episodes: ${eps.episodes.length}`)
   const ep = opts.episode ?? eps.episodes[0]
   const streams = await factory.getStreamUrls(id, String(ep), opts.mode)
+  const shapeErrors = validateVideoStreams(streams ?? [])
+  if (shapeErrors.length)
+    return {
+      status: 'FAIL',
+      notes: [...notes, `invalid stream shape: ${shapeErrors.join('; ')}`],
+    }
   const links = (streams ?? []).reduce((n, s) => n + (s.links?.length ?? 0), 0)
   if (!streams?.length || links === 0)
     return { status: 'FAIL', notes: [...notes, `ep ${ep}: no streams`] }
@@ -471,16 +459,34 @@ async function testVideo(p, factory) {
 async function testManga(p, factory) {
   const notes = []
   const res = await factory.search({ query: opts.title, limit: 5 })
-  if (!res?.items?.length) return { status: 'SKIP', notes: [`no results for "${opts.title}"`] }
+  const searchErrors = validateMangaSearchResult(res)
+  if (searchErrors.length)
+    return {
+      status: 'FAIL',
+      notes: [...notes, `invalid search shape: ${searchErrors.join('; ')}`],
+    }
+  if (!res.items.length) return { status: 'SKIP', notes: [`no results for "${opts.title}"`] }
   notes.push(`search: ${res.items.length} hits, first: ${res.items[0].title}`)
   const detail = await factory.getDetail(res.items[0].id)
   if (!detail) return { status: 'FAIL', notes: [...notes, 'getDetail returned null'] }
-  notes.push(`detail: ${detail.chapters?.length ?? 0} chapters`)
-  if (!detail.chapters?.length)
+  const detailErrors = validateMangaDetail(detail)
+  if (detailErrors.length)
+    return {
+      status: 'FAIL',
+      notes: [...notes, `invalid detail shape: ${detailErrors.join('; ')}`],
+    }
+  notes.push(`detail: ${detail.chapters.length} chapters`)
+  if (!detail.chapters.length)
     return { status: 'PASS', notes: [...notes, 'no chapters to test pages'] }
   const readable = detail.chapters.filter((c) => !c.externalUrl).slice(0, 5)
   if (!readable.length) return { status: 'PASS', notes: [...notes, 'chapters are external-only'] }
   const pages = await factory.getPages(readable[0].id)
+  const pageErrors = validateMangaPages(pages)
+  if (pageErrors.length)
+    return {
+      status: 'FAIL',
+      notes: [...notes, `invalid pages shape: ${pageErrors.join('; ')}`],
+    }
   if (!pages?.length)
     return { status: 'FAIL', notes: [...notes, `getPages empty (ch ${readable[0].number})`] }
   notes.push(`pages: ${pages.length} (ch ${readable[0].number})`)
@@ -525,6 +531,12 @@ async function testTv(p, factory) {
     const res = await factory.getSources(media, opts.server)
     if (!res?.sources?.length)
       return { status: 'FAIL', notes: [...notes, 'getSources returned no sources'] }
+    const sourceErrors = validateTvSources(res)
+    if (sourceErrors.length)
+      return {
+        status: 'FAIL',
+        notes: [...notes, `invalid tv sources shape: ${sourceErrors.join('; ')}`],
+      }
     const types = [...new Set(res.sources.map((s) => s.type))].join(',')
     notes.push(
       `sources: ${res.sources.length} (${types})${res.server ? ` via ${res.server}` : ''} audio:${(res.audioTracks ?? []).length} subs:${(res.subtitles ?? []).length}`
@@ -578,7 +590,7 @@ for (const entry of wanted) {
     }
     continue
   }
-  const file = path.join(ROOT, entry.entry)
+  const file = path.join(registryRoot, entry.entry)
   try {
     if (!fs.existsSync(file)) {
       results.push(fail(`missing file ${entry.entry}`))

@@ -1,0 +1,13 @@
+{
+  "label": "JASMR",
+  "version": "1.0.0",
+  "mature": false,
+  "proxy": {
+    "hosts": ["www.jasmr.net", "jasmr.net"],
+    "suffixes": [".jasmr.net"],
+    "referer": "https://www.jasmr.net/",
+    "origin": "https://www.jasmr.net"
+  },
+  "tier": "direct",
+  "enabledByDefault": true
+}

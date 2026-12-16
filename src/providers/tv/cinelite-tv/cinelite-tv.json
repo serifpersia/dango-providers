@@ -1,0 +1,11 @@
+{
+  "label": "CineLite",
+  "version": "1.0.0",
+  "mature": false,
+  "tier": "cookie",
+  "enabledByDefault": true,
+  "proxy": {
+    "hosts": ["media.silvered.lol"],
+    "suffixes": [".silvered.lol"]
+  }
+}

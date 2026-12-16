@@ -2,7 +2,7 @@ import js from '@eslint/js'
 import globals from 'globals'
 
 export default [
-  { ignores: ['node_modules/**'] },
+  { ignores: ['node_modules/**', 'providers/**'] },
   {
     files: ['**/*.mjs'],
     ...js.configs.recommended,
@@ -17,7 +17,7 @@ export default [
     },
   },
   {
-    files: ['probe.mjs', 'sha.mjs', 'check-*.mjs', 'release.mjs', '*.test.mjs'],
+    files: ['build.mjs', 'probe.mjs', 'check-*.mjs', 'release.mjs', '*.test.mjs'],
     languageOptions: {
       globals: { ...globals.node },
     },

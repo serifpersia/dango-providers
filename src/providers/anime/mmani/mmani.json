@@ -1,0 +1,14 @@
+{
+  "label": "MMani",
+  "version": "1.0.0",
+  "mature": false,
+  "proxy": {
+    "suffixes": [".anien.top", ".23t3k20.top"],
+    "referer": "https://play.anien.top/",
+    "origin": "https://play.anien.top"
+  },
+  "sub": "soft",
+  "tier": "direct",
+  "modes": ["sub"],
+  "enabledByDefault": true
+}

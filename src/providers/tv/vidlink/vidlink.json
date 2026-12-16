@@ -1,0 +1,8 @@
+{
+  "label": "VidLink",
+  "version": "1.0.0",
+  "embedBase": "https://vidlink.pro",
+  "mature": false,
+  "tier": "embed",
+  "enabledByDefault": true
+}

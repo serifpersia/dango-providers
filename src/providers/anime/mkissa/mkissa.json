@@ -1,0 +1,9 @@
+{
+  "label": "MKissa",
+  "version": "1.0.3",
+  "mature": false,
+  "sub": "hard",
+  "tier": "direct",
+  "modes": ["sub", "dub"],
+  "enabledByDefault": true
+}

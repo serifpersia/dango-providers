@@ -1,0 +1,10 @@
+{
+  "label": "MangaDex",
+  "version": "1.0.1",
+  "mature": false,
+  "image": {
+    "referer": "https://mangadex.org/",
+    "ua": true
+  },
+  "enabledByDefault": true
+}

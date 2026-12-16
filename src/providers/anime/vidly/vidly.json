@@ -1,0 +1,16 @@
+{
+  "label": "Vidly",
+  "version": "1.0.0",
+  "mature": false,
+  "proxy": {
+    "hosts": ["hikari.streamrip.fun"],
+    "suffixes": [".streamrip.fun"],
+    "referer": "https://vidly.pro/",
+    "origin": "https://vidly.pro",
+    "scrape": true
+  },
+  "sub": "soft",
+  "tier": "direct",
+  "modes": ["sub", "dub"],
+  "enabledByDefault": true
+}

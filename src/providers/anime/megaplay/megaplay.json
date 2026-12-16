@@ -1,0 +1,20 @@
+{
+  "label": "MegaPlay",
+  "version": "1.0.5",
+  "mature": false,
+  "sub": "soft",
+  "tier": "direct",
+  "modes": ["sub", "dub"],
+  "proxy": {
+    "suffixes": [
+      ".quavex.top",
+      ".nexabloom.top",
+      ".hiddenvertex.top",
+      ".ironhorizon.top",
+      ".solarhaven.top"
+    ],
+    "mirrors": ["fetch.nexabloom.top"],
+    "origin": "https://megaplay.buzz"
+  },
+  "enabledByDefault": true
+}

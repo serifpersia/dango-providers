@@ -1,0 +1,7 @@
+{
+  "label": "MangaDot",
+  "version": "1.0.1",
+  "mature": false,
+  "image": { "referer": "https://mangadot.net/" },
+  "enabledByDefault": true
+}

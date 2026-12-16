@@ -1,0 +1,13 @@
+{
+  "label": "AniZone",
+  "version": "1.0.1",
+  "mature": false,
+  "proxy": {
+    "suffixes": [".streamzone1.site", ".nekostream.site", ".nukitashith.top", ".aniwatchtv.site"],
+    "scrape": true
+  },
+  "sub": "soft",
+  "tier": "direct",
+  "modes": ["sub"],
+  "enabledByDefault": true
+}

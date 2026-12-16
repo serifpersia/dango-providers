@@ -1,0 +1,14 @@
+{
+  "label": "Pahenime",
+  "version": "1.0.0",
+  "mature": false,
+  "proxy": {
+    "suffixes": [".iloveuwu.top", ".enhancedmode.top"],
+    "referer": "https://pahenime.com/",
+    "scrape": true
+  },
+  "sub": "hard",
+  "tier": "direct",
+  "modes": ["sub", "dub"],
+  "enabledByDefault": true
+}

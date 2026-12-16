@@ -1,0 +1,12 @@
+{
+  "label": "Cno",
+  "version": "1.0.0",
+  "mature": false,
+  "tier": "direct",
+  "enabledByDefault": true,
+  "proxy": {
+    "hosts": ["cno.to"],
+    "referer": "https://cno.to/",
+    "origin": "https://cno.to/"
+  }
+}

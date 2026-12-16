@@ -1,0 +1,13 @@
+{
+  "label": "AniPM",
+  "version": "1.0.4",
+  "mature": false,
+  "proxy": {
+    "suffixes": [".settlar.io"],
+    "scrape": true
+  },
+  "sub": "mixed",
+  "tier": "direct",
+  "modes": ["sub", "dub"],
+  "enabledByDefault": true
+}

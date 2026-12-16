@@ -1,0 +1,9 @@
+{
+  "label": "MangaPill",
+  "version": "1.0.2",
+  "mature": false,
+  "image": {
+    "referer": "https://www.mangapill.com/"
+  },
+  "enabledByDefault": true
+}

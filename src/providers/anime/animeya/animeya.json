@@ -1,0 +1,13 @@
+{
+  "label": "Animeya",
+  "version": "1.0.3",
+  "mature": false,
+  "proxy": {
+    "suffixes": [".animeya.cc"],
+    "referer": "https://animeya.cc/"
+  },
+  "sub": "mixed",
+  "tier": "embed",
+  "modes": ["sub", "dub"],
+  "enabledByDefault": true
+}

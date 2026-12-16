@@ -1,0 +1,14 @@
+{
+  "label": "MangaFire",
+  "version": "1.0.0",
+  "mature": false,
+  "proxy": {
+    "suffixes": [".mfcdn1.xyz"],
+    "referer": "https://mangafire.to/",
+    "origin": "https://mangafire.to"
+  },
+  "image": {
+    "referer": "https://mangafire.to/"
+  },
+  "enabledByDefault": true
+}
