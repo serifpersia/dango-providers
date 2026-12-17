@@ -1,0 +1,13 @@
+{
+  "label": "Miruro",
+  "version": "1.0.0",
+  "mature": false,
+  "sub": "mixed",
+  "tier": "direct",
+  "modes": ["sub", "dub"],
+  "proxy": {
+    "suffixes": [".coralmeadowwave.top", ".starviolet.top", ".keeply.top"],
+    "origin": "https://ultracloud.cc"
+  },
+  "enabledByDefault": true
+}

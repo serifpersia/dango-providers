@@ -1,13 +1,13 @@
 {
-  "version": 82,
-  "updatedAt": "2026-12-16T14:15:19Z",
+  "version": 83,
+  "updatedAt": "2026-12-17T13:11:46Z",
   "providers": [
     {
       "id": "megaplay",
       "label": "MegaPlay",
-      "version": "1.0.5",
-      "entry": "providers/anime/megaplay-1.0.5.mjs",
-      "sha256": "f6e20cb83961d21028a9f999cedc80f419b7c61f36208ae3435b231234c3c9c8",
+      "version": "1.0.6",
+      "entry": "providers/anime/megaplay-1.0.6.mjs",
+      "sha256": "99436dcb00aa615d4be74fb2a6f3f504e7e1aca1f5dee4816442538ebc56a789",
       "mature": false,
       "kind": "anime",
       "sub": "soft",
@@ -50,6 +50,30 @@
           ".settlar.io"
         ],
         "scrape": true
+      },
+      "enabledByDefault": true
+    },
+    {
+      "id": "miruro",
+      "label": "Miruro",
+      "version": "1.0.0",
+      "entry": "providers/anime/miruro-1.0.0.mjs",
+      "sha256": "8b06a16e26ea16c498693f7bae31351fcb8ea8269a3583704c80f7c3a380f37d",
+      "mature": false,
+      "kind": "anime",
+      "sub": "mixed",
+      "tier": "direct",
+      "modes": [
+        "sub",
+        "dub"
+      ],
+      "proxy": {
+        "suffixes": [
+          ".coralmeadowwave.top",
+          ".starviolet.top",
+          ".keeply.top"
+        ],
+        "origin": "https://ultracloud.cc"
       },
       "enabledByDefault": true
     },
@@ -349,22 +373,24 @@
       "enabledByDefault": true
     },
     {
-      "id": "comix",
-      "label": "Comix",
-      "version": "1.0.0",
-      "entry": "providers/manga/comix-1.0.0.mjs",
-      "sha256": "abd6cc449dc371c94a54994a1028e2737fa30ae170ddd55aaf34699dbfe0679c",
+      "id": "mangadot",
+      "label": "MangaDot",
+      "version": "1.0.1",
+      "entry": "providers/manga/mangadot-1.0.1.mjs",
+      "sha256": "2e3a267e479baac5c758c36ea2f1ce86a883d811b857626b00838f52b00af952",
       "mature": false,
       "kind": "manga",
-      "tier": "direct",
-      "enabledByDefault": false
+      "image": {
+        "referer": "https://mangadot.net/"
+      },
+      "enabledByDefault": true
     },
     {
       "id": "mangafire",
       "label": "MangaFire",
-      "version": "1.0.0",
-      "entry": "providers/manga/mangafire-1.0.0.mjs",
-      "sha256": "7269918a92f4eac57b34a7000df269061806df83803f981dbad791d8659a4c14",
+      "version": "1.0.1",
+      "entry": "providers/manga/mangafire-1.0.1.mjs",
+      "sha256": "5b0910546ab29f9f766373da3e98a359e2e838cef6c1394316e32c6b83014d7a",
       "mature": false,
       "kind": "manga",
       "proxy": {
@@ -380,15 +406,20 @@
       "enabledByDefault": true
     },
     {
-      "id": "mangadot",
-      "label": "MangaDot",
+      "id": "comix",
+      "label": "Comix",
       "version": "1.0.1",
-      "entry": "providers/manga/mangadot-1.0.1.mjs",
-      "sha256": "2e3a267e479baac5c758c36ea2f1ce86a883d811b857626b00838f52b00af952",
+      "entry": "providers/manga/comix-1.0.1.mjs",
+      "sha256": "2d549cf754e97bcede180de7f2d2e02558ab3cc79283d68136e5be6f7d7e3a9e",
       "mature": false,
       "kind": "manga",
-      "image": {
-        "referer": "https://mangadot.net/"
+      "tier": "direct",
+      "auth": {
+        "type": "cookie",
+        "siteUrl": "https://comix.ws/",
+        "cookieName": "cf_clearance",
+        "needsUa": true,
+        "instructions": "Comix also needs its waf_pass cookie. Copy both cookies from comix.ws devtools and paste them as: cf_clearance=...; waf_pass=..."
       },
       "enabledByDefault": true
     },

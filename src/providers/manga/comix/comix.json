@@ -1,7 +1,14 @@
 {
   "label": "Comix",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "mature": false,
   "tier": "direct",
-  "enabledByDefault": false
+  "auth": {
+    "type": "cookie",
+    "siteUrl": "https://comix.ws/",
+    "cookieName": "cf_clearance",
+    "needsUa": true,
+    "instructions": "Comix also needs its waf_pass cookie. Copy both cookies from comix.ws devtools and paste them as: cf_clearance=...; waf_pass=..."
+  },
+  "enabledByDefault": true
 }

@@ -8,6 +8,42 @@ const TIMEOUT = 20000
 const WORKER_TIMEOUT = 120000
 const PROVIDER = 'comix'
 
+let auth = { ua: '', cookie: '' }
+
+function setAuth(next) {
+  const ua = next?.ua || ''
+  const cookie = next?.cookie || ''
+  if (ua === auth.ua && cookie === auth.cookie) return
+  auth = { ua, cookie }
+  signer = null
+}
+
+function cookieHeader(raw) {
+  const s = String(raw || '').trim()
+  if (!s) return ''
+  if (!s.includes('=')) return `cf_clearance=${s}`
+  return s
+    .split(';')
+    .map((p) => {
+      const t = p.trim()
+      if (!t) return ''
+      return t.includes('=') ? t : `cf_clearance=${t}`
+    })
+    .filter(Boolean)
+    .join('; ')
+}
+
+function headers(extra) {
+  const h = { 'User-Agent': auth.ua || UA, ...extra }
+  const cookie = cookieHeader(auth.cookie)
+  if (cookie) h.Cookie = cookie
+  return h
+}
+
+function authRequired() {
+  return Object.assign(new Error('AUTH_REQUIRED'), { status: 403 })
+}
+
 function safeTimers() {
   const st = setTimeout
   const si = setInterval
@@ -105,7 +141,7 @@ function browserSandbox(cfg) {
     localStorage: store(),
     sessionStorage: store(),
     navigator: {
-      userAgent: UA,
+      userAgent: auth.ua || UA,
       appCodeName: 'Mozilla',
       appName: 'Netscape',
       appVersion: '5.0 (Windows NT 10.0; Win64; x64)',
@@ -176,9 +212,10 @@ function toExportsAssignment(code, globalName) {
 
 async function fetchText(url) {
   const res = await fetch(url, {
-    headers: { 'User-Agent': UA },
+    headers: headers(),
     signal: AbortSignal.timeout(TIMEOUT),
   })
+  if (res.status === 403) throw authRequired()
   if (!res.ok) throw new Error(`Comix HTTP ${res.status}: ${url}`)
   return res.text()
 }
@@ -206,7 +243,18 @@ async function initSigner() {
       const tail = c.url.startsWith('http') ? new URL(c.url).pathname : c.url
       const u = new URL(BASE + path + tail)
       for (const [k, v] of Object.entries(c.params || {})) {
-        if (v !== undefined) u.searchParams.set(k, String(v))
+        if (v === undefined || v === null) continue
+        if (Array.isArray(v)) {
+          for (const item of v) {
+            if (item !== undefined && item !== null) u.searchParams.append(`${k}[]`, String(item))
+          }
+        } else if (typeof v === 'object') {
+          for (const [k2, v2] of Object.entries(v)) {
+            if (v2 !== undefined && v2 !== null) u.searchParams.append(`${k}[${k2}]`, String(v2))
+          }
+        } else {
+          u.searchParams.append(k, String(v))
+        }
       }
       return u.toString()
     },
@@ -263,19 +311,20 @@ async function api(path, params = {}) {
   if (out?.then) out = await out
   cfg = out || cfg
   const res = await fetch(getUri(cfg), {
-    headers: {
-      'User-Agent': UA,
+    headers: headers({
       Accept: 'application/json',
       'X-Requested-With': 'XMLHttpRequest',
       'X-Rt': chapterHits >= 3 ? '1' : '0',
-    },
+    }),
     signal: AbortSignal.timeout(TIMEOUT),
   })
   const buf = await res.arrayBuffer()
-  const headers = Object.fromEntries(res.headers.entries())
-  if (headers['x-enc']) {
+  const resHeaders = Object.fromEntries(res.headers.entries())
+  if (res.status === 403 || res.status === 503) throw authRequired()
+  if (!res.ok) throw new Error(`Comix HTTP ${res.status}: ${getUri(cfg)}`)
+  if (resHeaders['x-enc']) {
     ctx.__bytes = new Uint8Array(buf)
-    ctx.__hdrs = headers
+    ctx.__hdrs = resHeaders
     ctx.__status = res.status
     ctx.__cfg = cfg
     let dec = vm.runInContext(
@@ -287,6 +336,7 @@ async function api(path, params = {}) {
     return dec?.data !== undefined ? dec.data : dec
   }
   const parsed = JSON.parse(Buffer.from(buf).toString('utf8'))
+  if (parsed?.error === 'captcha_required' || parsed?.challenge) throw authRequired()
   return parsed?.result ?? parsed
 }
 
@@ -323,17 +373,79 @@ function genreNames(v) {
     .slice(0, 6)
 }
 
+const RATINGS = ['safe', 'suggestive', 'erotica', 'pornographic']
+const TYPES = ['manga', 'manhwa', 'manhua', 'other']
+const STATUSES = {
+  releasing: 'releasing',
+  ongoing: 'releasing',
+  finished: 'finished',
+  completed: 'finished',
+  on_hiatus: 'on_hiatus',
+  hiatus: 'on_hiatus',
+  discontinued: 'discontinued',
+  cancelled: 'discontinued',
+}
+const SORT_FIELDS = new Set([
+  'relevance',
+  'chapter_updated_at',
+  'created_at',
+  'title',
+  'year',
+  'score',
+  'views_7d',
+  'views_30d',
+  'views_90d',
+  'views_total',
+  'follows_total',
+])
+const SORT_ALIASES = {
+  popular: { views_7d: 'desc' },
+  latest: { chapter_updated_at: 'desc' },
+  rating: { score: 'desc' },
+  followed: { follows_total: 'desc' },
+}
+
+function sortOrder(sort) {
+  const s = String(sort || '').trim()
+  if (!s) return null
+  const m = /^([\w_]+):(asc|desc)$/i.exec(s)
+  if (m && SORT_FIELDS.has(m[1])) return { [m[1]]: m[2].toLowerCase() }
+  return SORT_ALIASES[s.toLowerCase()] || null
+}
+
 async function searchImpl(options) {
-  const { query = '', page = 1, limit = 24, status = '', ratings = ['safe'] } = options
-  const params = { page, limit }
-  if (query.trim()) params.keyword = query.trim()
+  const {
+    query = '',
+    page = 1,
+    limit = 24,
+    sort = '',
+    status = '',
+    type = '',
+    ratings = ['safe'],
+  } = options
+  const keyword = query.trim()
+  const rawRatings = Array.isArray(ratings) ? ratings : [ratings]
+  const requested = [
+    ...new Set(
+      rawRatings.map((r) => String(r || '').toLowerCase()).filter((r) => RATINGS.includes(r))
+    ),
+  ]
+  const contentRating = requested.length ? requested : ['safe']
+  const params = { page, limit, content_rating: contentRating }
+  if (keyword) params.keyword = keyword
+  const order =
+    keyword && (!sort || sort === 'popular')
+      ? { relevance: 'desc' }
+      : sortOrder(sort) || (keyword ? { relevance: 'desc' } : null)
+  if (order) params.order = order
+  const st = STATUSES[String(status || '').toLowerCase()]
+  if (st) params.statuses = [st]
+  const ty = String(type || '').toLowerCase()
+  if (TYPES.includes(ty)) params.types = [ty]
   const env = await api('/manga', params)
-  const allowPorno = ratings.includes('pornographic')
-  let items = (env?.items || [])
-    .filter((m) => allowPorno || m.contentRating !== 'pornographic')
+  const items = (env?.items || [])
+    .filter((m) => !m.contentRating || contentRating.includes(m.contentRating))
     .map(toCard)
-  if (status)
-    items = items.filter((c) => String(c.status || '').toLowerCase() === status.toLowerCase())
   return { items, hasNext: !!env?.meta?.hasNext, total: env?.meta?.total ?? null }
 }
 
@@ -392,7 +504,7 @@ async function detailImpl(id) {
 async function pagesImpl(chapterId) {
   const data = await api(`/chapters/${chapterId}`)
   const items = data?.pages?.items || []
-  return items.map((p) => p.url).filter(Boolean)
+  return items.filter((p) => p.url).map((p) => `/api/image-proxy?url=${encodeURIComponent(p.url)}`)
 }
 
 function getFilters() {
@@ -400,11 +512,30 @@ function getFilters() {
     sortOptions: [
       { value: 'popular', label: 'Popular' },
       { value: 'latest', label: 'Latest' },
+      { value: 'rating', label: 'Top Rated' },
+      { value: 'followed', label: 'Most Followed' },
+      { value: 'created_at:desc', label: 'Recently Added' },
+      { value: 'views_total:desc', label: 'Most Viewed · all time' },
+      { value: 'views_30d:desc', label: 'Most Viewed · 30 days' },
+      { value: 'views_90d:desc', label: 'Most Viewed · 90 days' },
+      { value: 'title:asc', label: 'Title (A–Z)' },
+      { value: 'title:desc', label: 'Title (Z–A)' },
+      { value: 'year:desc', label: 'Year (newest)' },
+      { value: 'year:asc', label: 'Year (oldest)' },
     ],
     statusOptions: [
       { value: '', label: 'Any Status' },
-      { value: 'ongoing', label: 'Ongoing' },
-      { value: 'completed', label: 'Completed' },
+      { value: 'releasing', label: 'Releasing' },
+      { value: 'finished', label: 'Finished' },
+      { value: 'on_hiatus', label: 'On Hiatus' },
+      { value: 'discontinued', label: 'Discontinued' },
+    ],
+    typeOptions: [
+      { value: '', label: 'All Types' },
+      { value: 'manga', label: 'Manga' },
+      { value: 'manhwa', label: 'Manhwa' },
+      { value: 'manhua', label: 'Manhua' },
+      { value: 'other', label: 'Other' },
     ],
     ratingOptions: [
       { value: 'safe', label: 'Safe' },
@@ -446,7 +577,7 @@ function spawnWorker() {
   return w
 }
 
-function callInWorker(op, args) {
+function callInWorker(op, args, auth) {
   return new Promise((resolve, reject) => {
     const id = ++workerSeq
     if (!worker) worker = spawnWorker()
@@ -467,18 +598,36 @@ function callInWorker(op, args) {
         reject(e)
       },
     })
-    worker.postMessage({ id, op, args })
+    worker.postMessage({ id, op, args, auth })
   })
 }
 
 export default function createProvider(ctx) {
   const cache = ctx.cache
   const log = ctx.logger
-  const run = (op) => (inWorker ? (args) => impl[op](args) : (args) => callInWorker(op, args))
+  const readAuth = () => ({
+    ua: ctx.request?.get?.('ua') || ctx.request?.get?.('comix_ua') || '',
+    cookie: ctx.request?.get?.('cookie') || ctx.request?.get?.('comix_cookie') || '',
+  })
+  const run = (op) =>
+    inWorker ? (args) => impl[op](args) : (args) => callInWorker(op, args, readAuth())
 
   async function search(options) {
-    const { query = '', page = 1, sort = '', status = '', ratings = ['safe'] } = options
-    const cacheKey = `comix-search-${query.trim().toLowerCase()}-${page}-${sort}-${status}-${ratings.join(',')}`
+    const {
+      query = '',
+      page = 1,
+      limit = 24,
+      sort = '',
+      status = '',
+      type = '',
+      ratings = ['safe'],
+    } = options
+    const ratingKey =
+      (Array.isArray(ratings) ? ratings : [ratings])
+        .map((r) => String(r || '').toLowerCase())
+        .sort()
+        .join(',') || 'safe'
+    const cacheKey = `comix-search-${query.trim().toLowerCase()}-${page}-${limit}-${sort}-${status}-${type}-${ratingKey}`
     const hit = cache.get(cacheKey)
     if (hit) return hit
     try {
@@ -487,6 +636,7 @@ export default function createProvider(ctx) {
       cache.set(cacheKey, result, 300)
       return result
     } catch (err) {
+      if (err?.message === 'AUTH_REQUIRED') throw err
       log.error({ err }, '[Comix] search failed')
       return { items: [], hasNext: false }
     }
@@ -502,6 +652,7 @@ export default function createProvider(ctx) {
       cache.set(cacheKey, detail, 600)
       return detail
     } catch (err) {
+      if (err?.message === 'AUTH_REQUIRED') throw err
       log.error({ err, id }, '[Comix] detail failed')
       return null
     }
@@ -522,6 +673,7 @@ export default function createProvider(ctx) {
       cache.set(cacheKey, pages, 1800)
       return pages
     } catch (err) {
+      if (err?.message === 'AUTH_REQUIRED') throw err
       log.error({ err, chapterId }, '[Comix] pages failed')
       return []
     }
@@ -538,12 +690,19 @@ export default function createProvider(ctx) {
 }
 
 if (inWorker) {
-  parentPort.on('message', async ({ id, op, args }) => {
-    try {
-      const result = await impl[op](args)
-      parentPort.postMessage({ id, result: result ?? null })
-    } catch (err) {
-      parentPort.postMessage({ id, __error: String(err?.stack || err) })
-    }
+  let queue = Promise.resolve()
+  parentPort.on('message', (msg) => {
+    queue = queue.then(async () => {
+      setAuth(msg.auth)
+      try {
+        const result = await impl[msg.op](msg.args)
+        parentPort.postMessage({ id: msg.id, result: result ?? null })
+      } catch (err) {
+        parentPort.postMessage({
+          id: msg.id,
+          __error: err?.message === 'AUTH_REQUIRED' ? 'AUTH_REQUIRED' : String(err?.stack || err),
+        })
+      }
+    })
   })
 }

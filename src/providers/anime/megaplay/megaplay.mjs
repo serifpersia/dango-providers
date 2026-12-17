@@ -440,52 +440,49 @@ export default function createProvider(ctx) {
     const links = []
     for (const s of sources) {
       if (s.file.includes('.m3u8')) {
-        let hasAltAudio = false
+        const signedMaster = signNexabloomMasterUrl(s.file)
+        const linkHeaders = {
+          Referer: 'https://megaplay.buzz/',
+          'User-Agent': megaPlayHeaders['User-Agent'],
+        }
+        const params = new URLSearchParams({
+          url: signedMaster,
+          referer: 'https://megaplay.buzz/',
+          origin: 'https://megaplay.buzz',
+        })
+        const variants = []
         try {
-          const signedMaster = signNexabloomMasterUrl(s.file)
           const masterRes = await fetch(signedMaster, {
-            headers: {
-              Referer: 'https://megaplay.buzz/',
-              Origin: 'https://megaplay.buzz',
-              'User-Agent': megaPlayHeaders['User-Agent'],
-            },
+            headers: { ...linkHeaders, Origin: 'https://megaplay.buzz' },
             signal: AbortSignal.timeout(10000),
           })
           if (masterRes.ok) {
             const playlist = await masterRes.text()
-            hasAltAudio = /#EXT-X-MEDIA:[^\n]*TYPE=AUDIO/i.test(playlist)
-            if (!hasAltAudio) {
-              const variantRe = /#EXT-X-STREAM-INF:([^\n]*)\n(\S+)/g
-              let m
-              while ((m = variantRe.exec(playlist)) !== null) {
-                const attrs = m[1]
-                const label =
-                  attrs.match(/NAME="([^"]+)"/)?.[1] ||
-                  (attrs.match(/RESOLUTION=\d+x(\d+)/)?.[1] ?? '') + 'p' ||
-                  ''
-                if (!label || label === 'p') continue
-                const variantUrl = new URL(m[2], s.file).href
-                links.push({
-                  resolutionStr: label,
-                  link: variantUrl,
-                  hls: true,
-                  headers: {
-                    Referer: 'https://megaplay.buzz/',
-                    'User-Agent': megaPlayHeaders['User-Agent'],
-                  },
-                })
-              }
+            let index = -1
+            for (const line of playlist.split(/\r?\n/)) {
+              const trimmed = line.trim()
+              if (!trimmed.startsWith('#EXT-X-STREAM-INF')) continue
+              index++
+              const height = trimmed.match(/RESOLUTION=\d+x(\d+)/)?.[1]
+              const label = height ? `${height}p` : trimmed.match(/NAME="([^"]+)"/)?.[1]
+              if (!label) continue
+              const variantParams = new URLSearchParams(params)
+              variantParams.set('variant', String(index))
+              variants.push({
+                resolutionStr: label,
+                link: `/api/proxy?${variantParams}`,
+                hls: true,
+                headers: linkHeaders,
+              })
             }
           }
         } catch {}
-        links.push({
+        variants.sort((a, b) => (parseInt(b.resolutionStr) || 0) - (parseInt(a.resolutionStr) || 0))
+        links.push(...variants, {
           resolutionStr: 'Auto',
-          link: signNexabloomMasterUrl(s.file, 3600),
+          link: `/api/proxy?${params}`,
           hls: true,
-          headers: {
-            Referer: 'https://megaplay.buzz/',
-            'User-Agent': megaPlayHeaders['User-Agent'],
-          },
+          headers: linkHeaders,
         })
       } else {
         links.push({

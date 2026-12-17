@@ -193,13 +193,16 @@ async function initSigner() {
   if (!cfg || !runtimeUrl || !polyfillUrl) throw new Error('MangaFire boot assets not found')
   const [runtimeSrc, polySrc] = await Promise.all([fetchText(runtimeUrl), fetchText(polyfillUrl)])
   const ctx = browserSandbox({ __config: cfg, __build: build })
-  const runtime = `(function(){${toExportsAssignment(runtimeSrc, '__rt')}})()`
+  const runtime = `(function(){"use strict";${toExportsAssignment(runtimeSrc, '__rt')}})()`
   vm.runInContext(runtime, ctx, { filename: 'mf-runtime.js', timeout: 5000 })
   const poly = toExportsAssignment(
     polySrc.replace(/import\{n as e\}from"[^"]+";?/, 'const e=globalThis.__rt.n;'),
     '__mf'
   )
-  vm.runInContext(`(function(){${poly}})()`, ctx, { filename: 'mf-polyfill.js', timeout: 15000 })
+  vm.runInContext(`(function(){"use strict";${poly}})()`, ctx, {
+    filename: 'mf-polyfill.js',
+    timeout: 15000,
+  })
   const exp = ctx.__mf
   if (typeof exp?.a !== 'function' || typeof exp?.r !== 'function') {
     throw new Error('MangaFire signer exports not found')
