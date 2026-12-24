@@ -1,6 +1,6 @@
 {
   "label": "JapaneseASMR",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "mature": false,
   "proxy": {
     "suffixes": [".weeabo0.xyz", ".weeab0o.xyz", ".japaneseasmr.com"],
@@ -9,5 +9,9 @@
     "cfCookie": true
   },
   "tier": "direct",
+  "auth": {
+    "type": "cookie",
+    "siteUrl": "https://japaneseasmr.com/?orderby=title&order=asc"
+  },
   "enabledByDefault": true
 }
