@@ -1,6 +1,6 @@
 {
-  "version": 83,
-  "updatedAt": "2026-12-17T13:11:46Z",
+  "version": 84,
+  "updatedAt": "2026-12-24T01:16:35Z",
   "providers": [
     {
       "id": "megaplay",
@@ -332,8 +332,8 @@
     {
       "id": "jasmr",
       "label": "JapaneseASMR",
-      "version": "1.0.1",
-      "entry": "providers/asmr/jasmr-1.0.1.mjs",
+      "version": "1.0.2",
+      "entry": "providers/asmr/jasmr-1.0.2.mjs",
       "sha256": "e12f03026366eb4017d01525d28d4bb59f3ac77d758c5a1778d6e2b0056cc15f",
       "mature": false,
       "kind": "asmr",
@@ -347,6 +347,10 @@
         "referer": "https://japaneseasmr.com/",
         "scrape": true,
         "cfCookie": true
+      },
+      "auth": {
+        "type": "cookie",
+        "siteUrl": "https://japaneseasmr.com/?orderby=title&order=asc"
       },
       "enabledByDefault": true
     },
