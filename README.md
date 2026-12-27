@@ -22,7 +22,7 @@ ctx.d.ts                       host context contract
 eslint.config.mjs
 ```
 
-Kinds: `anime` (video), `asmr` (audio), `manga`, `tv`, `hentai`, `adult`.
+Kinds: `anime` (video), `asmr` (audio), `music` (audio/video), `manga`, `tv`, `hentai`, `adult`.
 
 ## Checks
 
@@ -66,7 +66,7 @@ src/providers/anime/example/example.json
 
 - `id` comes from the provider directory (`example`); it must be lowercase
   `[a-z0-9-]`, unique, and stable across updates.
-- `kind` comes from the parent directory (`anime`, `asmr`, `manga`, `tv`, `hentai`,
+- `kind` comes from the parent directory (`anime`, `asmr`, `music`, `manga`, `tv`, `hentai`,
   `adult`).
 - `version`: `major.minor.patch` with patch `0-9`. Always bump to the next
   patch (`1.0.0` -> `1.0.1` ... `1.0.9` -> `1.1.0`). Never jump a minor version
@@ -125,7 +125,7 @@ src/providers/anime/example/example.json
 
 The build is deterministic: registry provider order follows
 `src/providers/order.json` (preserving the original registry order); providers
-not listed there are appended by kind (`anime`, `asmr`, `manga`, `tv`, `hentai`,
+not listed there are appended by kind (`anime`, `asmr`, `music`, `manga`, `tv`, `hentai`,
 `adult`) then id. Top-level `version` + `updatedAt` change only when the
 providers array changes. When a module has no
 imports or only `node:` imports, the artifact is copied byte-for-byte from

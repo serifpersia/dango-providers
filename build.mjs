@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-export const KIND_ORDER = ['anime', 'asmr', 'manga', 'tv', 'hentai', 'adult']
+export const KIND_ORDER = ['anime', 'asmr', 'music', 'manga', 'tv', 'hentai', 'adult']
 const KIND_SET = new Set(KIND_ORDER)
 const FIELD_ORDER = [
   'id',

@@ -1,0 +1,11 @@
+{
+  "label": "AnimeThemes",
+  "version": "1.0.0",
+  "mature": false,
+  "proxy": {
+    "hosts": ["v.animethemes.moe", "a.animethemes.moe"],
+    "referer": "https://animethemes.moe/"
+  },
+  "tier": "direct",
+  "enabledByDefault": true
+}

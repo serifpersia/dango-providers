@@ -1,6 +1,6 @@
 {
-  "version": 84,
-  "updatedAt": "2026-12-24T01:16:35Z",
+  "version": 85,
+  "updatedAt": "2026-12-27T12:47:20Z",
   "providers": [
     {
       "id": "megaplay",
@@ -644,6 +644,24 @@
       "mature": false,
       "kind": "tv",
       "tier": "embed",
+      "enabledByDefault": true
+    },
+    {
+      "id": "animethemes",
+      "label": "AnimeThemes",
+      "version": "1.0.0",
+      "entry": "providers/music/animethemes-1.0.0.mjs",
+      "sha256": "85e8d1f7b0b598ba8d97fa28c9b9131c3f7c40a96f31fc58a77cdbc9a2e0937b",
+      "mature": false,
+      "kind": "music",
+      "tier": "direct",
+      "proxy": {
+        "hosts": [
+          "v.animethemes.moe",
+          "a.animethemes.moe"
+        ],
+        "referer": "https://animethemes.moe/"
+      },
       "enabledByDefault": true
     }
   ]
