@@ -1,6 +1,6 @@
 {
   "label": "AnimeThemes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "mature": false,
   "proxy": {
     "hosts": ["v.animethemes.moe", "a.animethemes.moe"],

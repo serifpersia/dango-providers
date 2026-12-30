@@ -1,6 +1,6 @@
 {
-  "version": 85,
-  "updatedAt": "2026-12-27T12:47:20Z",
+  "version": 86,
+  "updatedAt": "2026-12-30T00:00:48Z",
   "providers": [
     {
       "id": "megaplay",
@@ -649,9 +649,9 @@
     {
       "id": "animethemes",
       "label": "AnimeThemes",
-      "version": "1.0.0",
-      "entry": "providers/music/animethemes-1.0.0.mjs",
-      "sha256": "85e8d1f7b0b598ba8d97fa28c9b9131c3f7c40a96f31fc58a77cdbc9a2e0937b",
+      "version": "1.0.1",
+      "entry": "providers/music/animethemes-1.0.1.mjs",
+      "sha256": "6ef4243bf84fbeeb75ec12284c9d374c9ed92486c80994fd756f534034c98ea2",
       "mature": false,
       "kind": "music",
       "tier": "direct",

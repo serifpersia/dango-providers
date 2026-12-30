@@ -1,4 +1,4 @@
-const GQL_ENDPOINT = 'https://rs.animethemes.moe/graphql'
+const GQL_ENDPOINT = 'https://graphql.animethemes.moe/'
 const SITE = 'https://animethemes.moe/'
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36'
@@ -218,24 +218,36 @@ export default function createProvider(ctx) {
   const proxyUrl = ctx.proxyUrl
 
   async function gql(query, variables) {
-    const res = await fetch(GQL_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'User-Agent': ctx.userAgent || UA,
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify({ query, variables }),
-      signal: AbortSignal.timeout(20000),
-    })
-    if (!res.ok) throw new Error(`AnimeThemes HTTP ${res.status}`)
-    const json = await res.json()
-    if (json.errors?.length) {
-      const message = json.errors.map((error) => error.message).join('; ')
-      if (!json.data) throw new Error(`AnimeThemes GraphQL: ${message}`)
-      log.warn({ message }, '[AnimeThemes] GraphQL partial errors')
+    for (let attempt = 0; ; attempt++) {
+      const res = await fetch(GQL_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'User-Agent': ctx.userAgent || UA,
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({ query, variables }),
+        signal: AbortSignal.timeout(20000),
+      })
+      if (res.status === 429 && attempt < 3) {
+        await res.body?.cancel().catch(() => {})
+        const retryAfter = Number(res.headers.get('retry-after'))
+        const delayMs =
+          Number.isFinite(retryAfter) && retryAfter > 0
+            ? Math.min(retryAfter, 5) * 1000
+            : 1000 * (attempt + 1)
+        await new Promise((resolve) => setTimeout(resolve, delayMs))
+        continue
+      }
+      if (!res.ok) throw new Error(`AnimeThemes HTTP ${res.status}`)
+      const json = await res.json()
+      if (json.errors?.length) {
+        const message = json.errors.map((error) => error.message).join('; ')
+        if (!json.data) throw new Error(`AnimeThemes GraphQL: ${message}`)
+        log.warn({ message }, '[AnimeThemes] GraphQL partial errors')
+      }
+      return json.data
     }
-    return json.data
   }
 
   function coverOf(item) {
